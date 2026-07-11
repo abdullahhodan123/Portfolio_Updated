@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            {% if profile %}{{ profile.name }}{% else %}Portfolio{% endif %}
+        {% endblock %}
+    </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+<!-- ================= Sidebar ================= -->
+
+<div class="sidebar">
+
+    <div class="profile">
+
+        {% if profile %}
+        <img src="{{ profile.profile_image.url }}" alt="Profile">
+        <h3>{{ profile.name }}</h3>
+        <p>{{ profile.title }}</p>
+        {% endif %}
+
+    </div>
+
+    <ul class="menu">
+
+        <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+
+        <li><a href="/#about"><i class="fa-solid fa-user"></i> About</a></li>
+
+        <li><a href="/#skills"><i class="fa-solid fa-code"></i> Skills</a></li>
+
+        <li><a href="/#experience"><i class="fa-solid fa-briefcase"></i> Experience</a></li>
+
+        <li><a href="/#education"><i class="fa-solid fa-graduation-cap"></i> Education</a></li>
+
+        <li><a href="/#services"><i class="fa-solid fa-layer-group"></i> Services</a></li>
+
+        <li><a href="/projects/"><i class="fa-solid fa-folder-open"></i> Projects</a></li>
+
+        <li><a href="/#certificate"><i class="fa-solid fa-award"></i> Certificates</a></li>
+
+        <li><a href="/#contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+
+    </ul>
+
+    <div class="social">
+
+        {% if profile.github %}
+        <a href="{{ profile.github }}" target="_blank">
+            <i class="fab fa-github"></i>
+        </a>
+        {% endif %}
+
+        {% if profile.linkedin %}
+        <a href="{{ profile.linkedin }}" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        {% endif %}
+
+        {% if profile.facebook %}
+        <a href="{{ profile.facebook }}" target="_blank">
+            <i class="fab fa-facebook"></i>
+        </a>
+        {% endif %}
+
+        {% if profile.instagram %}
+        <a href="{{ profile.instagram }}" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- ================= Main Content ================= -->
+
+<div class="main-content">
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+<!-- ================= Footer ================= -->
+
+<footer class="footer">
+
+    <p>
+
+        © {% now "Y" %}
+
+        {% if profile %}
+            {{ profile.name }}
+        {% else %}
+            Portfolio
+        {% endif %}
+
+        . All Rights Reserved.
+
+    </p>
+
+</footer>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{% static 'main.js' %}"></script>
+
+{% block extra_js %}
+{% endblock %}
+
+</body>
+</html>
