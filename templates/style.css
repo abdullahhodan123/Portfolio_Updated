@@ -637,7 +637,7 @@ body{
 
     background:#111827;
 
-    color:white;
+    color:#f8fafc;
 
     padding:100px 0;
 
@@ -645,8 +645,8 @@ body{
 
 .contact-info{
 
-    background:#1f2937;
-
+    background:#f3e8dc;
+    color:#111827;
     padding:35px;
 
     border-radius:18px;
@@ -658,7 +658,13 @@ body{
     display:flex;
 
     margin-bottom:25px;
+    padding:12px 0;
+    border-bottom:1px solid #dccdb7;
 
+}
+
+.contact-item:last-child{
+    border-bottom:none;
 }
 
 .contact-item i{
@@ -666,8 +672,10 @@ body{
     width:60px;
 
     height:60px;
+    flex-shrink:0;
 
     background:#2563eb;
+    color:white;
 
     border-radius:50%;
 
@@ -685,8 +693,8 @@ body{
 
 .contact-form{
 
-    background:#1f2937;
-
+    background:#f3e8dc;
+    color:#111827;
     padding:35px;
 
     border-radius:18px;
@@ -695,21 +703,33 @@ body{
 
 .form-control{
 
-    background:#0f172a;
-
-    border:none;
-
-    color:white;
-
+    background:#fffdf9;
+    border:1px solid #d6c9b8;
+    color:#111827;
     padding:15px;
+    font-weight:500;
 
+}
+
+.contact-info h3,
+.contact-form h3,
+.contact-info h6,
+.contact-form label{
+    color:#111827;
+    font-weight:700;
+}
+
+.contact-info p,
+.contact-form p{
+    color:#3f3a33;
+    font-weight:500;
 }
 
 .form-control:focus{
 
-    background:#0f172a;
+    background:#fffdf9;
 
-    color:white;
+    color:#111827;
 
     box-shadow:none;
 
