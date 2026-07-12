@@ -23,6 +23,11 @@ ALLOWED_HOSTS = config(
     cast=lambda v: [host.strip() for host in v.split(",")]
 )
 
+CSRF_TRUSTED_ORIGINS = config(
+    "CSRF_TRUSTED_ORIGINS",
+    default=""
+).split(",")
+
 
 # Application definition
 
